@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вещные права на землю — интерактивный урок-исследование · МДК.03.01</title>
+<meta name="description" content="Интерактивный урок-исследование по теме «Вещные права на землю» (МДК.03.01): теория по ГК и ЗК РФ, правовые лаборатории, итоговое дело и автоматическая проверка результатов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-contours" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<!-- ═══════════ ЭКРАН ВХОДА ═══════════ -->
+<section id="screen-welcome" class="screen active">
+  <div class="welcome">
+    <div class="welcome-grid">
+      <div class="w-left">
+        <div class="stamp">Дело № 03-01/26 · допущено к исследованию</div>
+        <p class="overline" id="w-discipline"></p>
+        <h1 class="w-title" id="w-title"></h1>
+        <p class="w-lead" id="w-lead"></p>
+        <div class="meta-chips" id="w-chips"></div>
+        <p class="privacy-note">🔒 Ответы и результаты хранятся только в вашем браузере (localStorage) и никуда не отправляются.</p>
+      </div>
+      <div class="w-right">
+        <div class="journal">
+          <h2>Журнал исследователя</h2>
+          <p class="journal-sub">Представьтесь, чтобы зафиксировать локальную попытку прохождения.</p>
+          <label class="field" for="fio">ФИО студента <span class="req">*</span></label>
+          <input type="text" id="fio" class="input" placeholder="Иванова Анна Сергеевна" autocomplete="name" maxlength="120">
+          <p class="field-err" id="fio-err" hidden>Укажите ФИО — без них попытка не создаётся.</p>
+          <button id="btn-start" class="btn btn-primary btn-lg">Начать исследование →</button>
+          <ul class="checklist">
+            <li><b>3 блока теории</b> — нормы ГК РФ и ЗК РФ с примерами</li>
+            <li><b>3 правовые лаборатории</b> — гипотезы, кейсы, документы</li>
+            <li><b>15 заданий</b> разных форматов с мгновенной обратной связью</li>
+            <li><b>Итог</b> — оценка, разбор ошибок, печатный конспект</li>
+          </ul>
+          <div class="resume-box" id="resume-box" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ЭКРАН УРОКА ═══════════ -->
+<section id="screen-lesson" class="screen">
+  <header class="app-header">
+    <div class="h-row">
+      <div class="h-left"><span class="h-mark" id="h-disc"></span></div>
+      <div class="h-center"><span class="h-title" id="h-title"></span></div>
+      <div class="h-right"><span class="stu-chip" id="h-student"></span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta"><span id="step-counter"></span><span id="progress-pct"></span></div>
+    </div>
+  </header>
+  <nav class="stepper" id="stepper" aria-label="Этапы урока"></nav>
+  <main class="stage"><div id="step-content"></div></main>
+  <footer class="nav-footer">
+    <button id="btn-back" class="btn btn-ghost">← Назад</button>
+    <div class="nav-status"><span id="nav-hint"></span></div>
+    <button id="btn-next" class="btn btn-primary">Далее →</button>
+  </footer>
+</section>
+
+<!-- ═══════════ ЭКРАН РЕЗУЛЬТАТОВ ═══════════ -->
+<section id="screen-results" class="screen">
+  <main class="stage"><div id="results-root"></div></main>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
